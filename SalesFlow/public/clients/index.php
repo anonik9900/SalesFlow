@@ -3,52 +3,95 @@ require_once("../../includes/auth.php");
 require_once("../../config/database.php");
 
 
+
+$countStmt = $pdo->query("SELECT COUNT(*) FROM clients");
+$totalClients = $countStmt->fetchColumn();
+
 $search = trim($_GET['search'] ?? '');
+$status = $_GET['status'] ?? '';
 
-if ($search === '') {
+$sql = "SELECT * FROM clients WHERE 1=1";
+$params = [];
 
-    $stmt = $pdo->query("
-        SELECT *
-        FROM clients
-        ORDER BY created_at DESC
-    ");
+if ($search !== '') {
 
-} else {
+    $sql .= " AND (
+        first_name LIKE :search
+        OR last_name LIKE :search
+        OR phone LIKE :search
+        OR email LIKE :search
+    )";
 
-    $stmt = $pdo->prepare("
-        SELECT *
-        FROM clients
-        WHERE first_name LIKE :search
-           OR last_name LIKE :search
-        ORDER BY created_at DESC
-    ");
-
-    $stmt->execute([
-        'search' => "%{$search}%"
-    ]);
+    $params['search'] = "%{$search}%";
 }
+
+if ($status !== '') {
+
+    $sql .= " AND status = :status";
+
+    $params['status'] = $status;
+}
+
+$sql .= " ORDER BY created_at DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 
 $clients = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<form method="GET" class="mb-3">
-    <div class="input-group">
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-6">
         <input
             type="text"
             name="search"
             class="form-control"
             placeholder="Cerca cliente..."
             value="<?= htmlspecialchars($_GET['search'] ?? '') ?>">
-
-        <button class="btn btn-primary" type="submit">
-            Cerca
-        </button>
     </div>
+
+    <div class="col-md-3">
+
+        <select
+            name="status"
+            class="form-select">
+
+            <option value="" <?= $status === '' ? 'selected' : '' ?>>Tutti</option>
+            <option value="Lead" <?= $status === 'Lead' ? 'selected' : '' ?>>Lead</option>
+            <option value="Attivo" <?= $status === 'Attivo' ? 'selected' : '' ?>>Attivo</option>
+            <option value="Sospeso" <?= $status === 'Sospeso' ? 'selected' : '' ?>>Sospeso</option>
+
+        </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <button class="btn btn-primary w-100">
+
+            Filtra
+
+        </button>
+
+    </div>
+
 </form>
 
-<a href="create.php" class="btn btn-primary mb-3">
-    + Nuovo Cliente
-</a>
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h2>👥 Clienti</h2>
+
+    <a href="create.php" class="btn btn-primary">
+        + Nuovo Cliente
+    </a>
+
+</div>
+
+<p class="text-muted">
+    Totale clienti:
+    <strong><?= $totalClients ?></strong>
+</p>
 
 <table class="table table-hover">
 
@@ -117,13 +160,23 @@ class="btn btn-sm btn-warning">
 
 </a>
 
-<a href="delete.php?id=<?= $client['id'] ?>"
-class="btn btn-sm btn-danger"
-onclick="return confirm('Eliminare questo cliente?')">
+<form action="delete.php" method="POST" class="d-inline"
+      onsubmit="return confirm('Sei sicuro di voler eliminare questo cliente?');">
 
-🗑️
+    <input
+        type="hidden"
+        name="id"
+        value="<?= $client['id'] ?>">
 
-</a>
+    <button
+        type="submit"
+        class="btn btn-danger btn-sm">
+
+        🗑️
+
+    </button>
+
+</form>
 
 <a href="view.php?id=<?= $client['id'] ?>"
 class="btn btn-sm btn-primary">
