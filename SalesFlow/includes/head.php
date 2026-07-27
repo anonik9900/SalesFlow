@@ -10,3 +10,4 @@
 <link rel="stylesheet" href="../assets/css/variables.css">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="/SalesFlow/assets/css/clients.css">

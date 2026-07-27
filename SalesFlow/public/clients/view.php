@@ -27,6 +27,20 @@ if (!$client) {
     exit;
 }
 
+switch ($client['status']) {
+    case 'Attivo':
+        $badge = 'success';
+        break;
+
+    case 'Sospeso':
+        $badge = 'danger';
+        break;
+
+    default:
+        $badge = 'warning';
+        break;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -55,28 +69,20 @@ if (!$client) {
             <?= htmlspecialchars($client['last_name']) ?>
         </h2>
 
-        <small class="text-muted">
-            Cliente #<?= $client['id'] ?>
-        </small>
+        <span class="badge bg-<?= $badge ?>">
+            <?= htmlspecialchars($client['status']) ?>
+        </span>
 
     </div>
 
     <div>
 
-        <a
-            href="edit.php?id=<?= $client['id'] ?>"
-            class="btn btn-warning">
-
-            ✏️ Modifica
-
+        <a href="edit.php?id=<?= $client['id'] ?>" class="btn btn-primary">
+            Modifica
         </a>
 
-        <a
-            href="index.php"
-            class="btn btn-secondary">
-
-            ← Torna alla lista
-
+        <a href="index.php" class="btn btn-secondary">
+            Torna alla lista
         </a>
 
     </div>
@@ -86,76 +92,31 @@ if (!$client) {
 <div class="card shadow-sm mb-4">
 
     <div class="card-header">
-
-        <strong>Informazioni Cliente</strong>
-
+        <strong>Informazioni personali</strong>
     </div>
 
     <div class="card-body">
 
         <div class="row">
 
-            <div class="col-md-6">
-
-                <p>
-                    <strong>Nome</strong><br>
-                    <?= htmlspecialchars($client['first_name']) ?>
-                </p>
-
-                <p>
-                    <strong>Cognome</strong><br>
-                    <?= htmlspecialchars($client['last_name']) ?>
-                </p>
-
-                <p>
-                    <strong>Telefono</strong><br>
-                    <?= htmlspecialchars($client['phone']) ?>
-                </p>
-
-                <p>
-                    <strong>Email</strong><br>
-                    <?= htmlspecialchars($client['email']) ?>
-                </p>
-
+            <div class="col-md-6 mb-3">
+                <strong>Nome</strong><br>
+                <?= htmlspecialchars($client['first_name']) ?>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-md-6 mb-3">
+                <strong>Cognome</strong><br>
+                <?= htmlspecialchars($client['last_name']) ?>
+            </div>
 
-                <p>
-                    <strong>Città</strong><br>
-                    <?= htmlspecialchars($client['city']) ?>
-                </p>
+            <div class="col-md-6 mb-3">
+                <strong>Data di nascita</strong><br>
+                <?= !empty($client['birth_date']) ? htmlspecialchars($client['birth_date']) : '-' ?>
+            </div>
 
-                <p>
-                    <strong>Indirizzo</strong><br>
-                    <?= htmlspecialchars($client['address']) ?>
-                </p>
-
-                <p>
-                    <strong>Stato</strong><br>
-
-                    <?php
-                    switch ($client['status']) {
-
-                        case 'Attivo':
-                            echo '<span class="badge bg-success">Attivo</span>';
-                            break;
-
-                        case 'Lead':
-                            echo '<span class="badge bg-warning text-dark">Lead</span>';
-                            break;
-
-                        case 'Sospeso':
-                            echo '<span class="badge bg-danger">Sospeso</span>';
-                            break;
-
-                        default:
-                            echo '<span class="badge bg-secondary">N/D</span>';
-                    }
-                    ?>
-
-                </p>
-
+            <div class="col-md-6 mb-3">
+                <strong>Codice Fiscale</strong><br>
+                <?= !empty($client['fiscal_code']) ? htmlspecialchars($client['fiscal_code']) : '-' ?>
             </div>
 
         </div>
@@ -164,27 +125,95 @@ if (!$client) {
 
 </div>
 
-<div class="card shadow-sm">
+<div class="card shadow-sm mb-4">
 
     <div class="card-header">
-
-        <strong>Note</strong>
-
+        <strong>Contatti</strong>
     </div>
 
     <div class="card-body">
 
-        <?php if (!empty($client['notes'])): ?>
+        <div class="row">
 
-            <?= nl2br(htmlspecialchars($client['notes'])) ?>
+            <div class="col-md-6 mb-3">
+                <strong>Telefono</strong><br>
+                <?= !empty($client['phone']) ? htmlspecialchars($client['phone']) : '-' ?>
+            </div>
 
-        <?php else: ?>
+            <div class="col-md-6 mb-3">
+                <strong>Email</strong><br>
+                <?= !empty($client['email']) ? htmlspecialchars($client['email']) : '-' ?>
+            </div>
 
-            <span class="text-muted">
-                Nessuna nota disponibile.
-            </span>
+        </div>
 
-        <?php endif; ?>
+    </div>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        <strong>Indirizzo</strong>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Indirizzo</strong><br>
+                <?= !empty($client['address']) ? htmlspecialchars($client['address']) : '-' ?>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <strong>Città</strong><br>
+                <?= !empty($client['city']) ? htmlspecialchars($client['city']) : '-' ?>
+            </div>
+
+            <div class="col-md-1 mb-3">
+                <strong>Prov.</strong><br>
+                <?= !empty($client['province']) ? htmlspecialchars($client['province']) : '-' ?>
+            </div>
+
+            <div class="col-md-2 mb-3">
+                <strong>CAP</strong><br>
+                <?= !empty($client['zip_code']) ? htmlspecialchars($client['zip_code']) : '-' ?>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        <strong>Dati fiscali</strong>
+    </div>
+
+    <div class="card-body">
+
+        <strong>Partita IVA</strong><br>
+
+        <?= !empty($client['vat_number']) ? htmlspecialchars($client['vat_number']) : '-' ?>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <strong>Note</strong>
+    </div>
+
+    <div class="card-body">
+
+        <?= !empty($client['notes'])
+            ? nl2br(htmlspecialchars($client['notes']))
+            : '<em>Nessuna nota disponibile.</em>' ?>
 
     </div>
 

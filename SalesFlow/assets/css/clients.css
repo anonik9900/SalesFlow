@@ -1,0 +1,139 @@
+/* ===========================
+   CLIENTS
+=========================== */
+
+.content h2{
+    font-weight:600;
+    color:#111827;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+    border:none;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 .125rem .5rem rgba(0,0,0,.08);
+}
+
+.card-header{
+    background:#2563EB;
+    color:#fff;
+    font-weight:600;
+    border:none;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.table{
+    vertical-align:middle;
+}
+
+.table thead{
+    background:#F8FAFC;
+}
+
+.table thead th{
+    color:#374151;
+    font-weight:600;
+    border-bottom:2px solid #E5E7EB;
+}
+
+.table tbody tr:hover{
+    background:#F9FAFB;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.btn{
+    border-radius:8px;
+}
+
+.btn-primary{
+    background:#2563EB;
+    border-color:#2563EB;
+}
+
+.btn-primary:hover{
+    background:#1E40AF;
+    border-color:#1E40AF;
+}
+
+.btn-warning{
+    color:#fff;
+}
+
+.btn-sm{
+    padding:.35rem .6rem;
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.form-label{
+    font-weight:600;
+    color:#374151;
+}
+
+.form-control,
+.form-select{
+    border-radius:8px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#2563EB;
+    box-shadow:0 0 0 .15rem rgba(37,99,235,.25);
+}
+
+/* ===========================
+   BADGE
+=========================== */
+
+.badge{
+    padding:.45rem .8rem;
+    font-size:.8rem;
+}
+
+/* ===========================
+   DETAILS
+=========================== */
+
+.card-body strong{
+    color:#374151;
+    display:block;
+    margin-bottom:4px;
+}
+
+/* ===========================
+   NOTES
+=========================== */
+
+.card-body em{
+    color:#6B7280;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .d-flex.justify-content-between{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start !important;
+    }
+
+    .table-responsive{
+        font-size:.9rem;
+    }
+
+}
