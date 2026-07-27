@@ -1,0 +1,25 @@
+:root{
+
+    --primary:#2563EB;
+    --dark:#111827;
+    --background:#F3F6FB;
+    --card:#FFFFFF;
+    --radius:18px;
+
+}
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+font-family:Inter,Arial,sans-serif;
+
+}
+
+body{
+
+background:var(--background);
+
+}
