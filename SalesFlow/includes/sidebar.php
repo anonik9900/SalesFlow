@@ -19,7 +19,7 @@
             🏠 Dashboard
         </a>
 
-        <a href="#">
+        <a href="clients/index.php">
             👥 Clienti
         </a>
 
