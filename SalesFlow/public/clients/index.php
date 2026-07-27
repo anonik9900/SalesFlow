@@ -1,7 +1,7 @@
 <?php
+
 require_once("../../includes/auth.php");
 require_once("../../config/database.php");
-
 
 
 $countStmt = $pdo->query("SELECT COUNT(*) FROM clients");
@@ -39,7 +39,9 @@ $stmt->execute($params);
 
 $clients = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
-
+<?php include("../../includes/head.php"); ?>
+<?php include("../../includes/sidebar.php"); ?>
+<?php include("../../includes/header.php"); ?>
 <form method="GET" class="row g-2 mb-4">
 
     <div class="col-md-6">
