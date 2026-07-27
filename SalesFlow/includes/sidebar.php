@@ -51,6 +51,12 @@
             ⚙️ Impostazioni
         </a>
 
+        <hr>
+
+        <a href="logout.php">
+            🚪 Esci
+        </a>
+
     </nav>
 
 </aside>

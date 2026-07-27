@@ -20,9 +20,9 @@
 
             <div>
 
-                <strong>Admin</strong><br>
+                <strong><?= htmlspecialchars($_SESSION["user"]["name"]) ?></strong>
 
-                <small>Operatore</small>
+                <small><?= ucfirst(htmlspecialchars($_SESSION["user"]["role"])) ?></small>
 
             </div>
 

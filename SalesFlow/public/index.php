@@ -1,12 +1,45 @@
 <?php
 session_start();
 
-// Se in futuro l'utente è già autenticato
-if (isset($_SESSION['user'])) {
-    header("Location: dashboard.php");
-    exit;
+require_once("../config/database.php");
+
+$error = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $email = trim($_POST["email"]);
+    $password = $_POST["password"];
+
+    $sql = "SELECT * FROM users WHERE email = :email LIMIT 1";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        "email" => $email
+    ]);
+
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user["password"])) {
+
+        $_SESSION["user"] = [
+            "id" => $user["id"],
+            "name" => $user["first_name"] . " " . $user["last_name"],
+            "role" => $user["role"]
+        ];
+
+        header("Location: dashboard.php");
+        exit;
+
+    } else {
+
+        $error = "Email o password non validi.";
+
+    }
+
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="it">
 
@@ -48,7 +81,7 @@ if (isset($_SESSION['user'])) {
 
         </div>
 
-        <form action="#" method="POST">
+        <form method="POST">
 
             <div class="mb-3">
 
@@ -56,6 +89,7 @@ if (isset($_SESSION['user'])) {
 
                 <input
                     type="email"
+                    name="email"
                     class="form-control"
                     placeholder="nome@email.it"
                     required>
@@ -68,6 +102,7 @@ if (isset($_SESSION['user'])) {
 
                 <input
                     type="password"
+                    name="password"
                     class="form-control"
                     placeholder="********"
                     required>
@@ -87,6 +122,16 @@ if (isset($_SESSION['user'])) {
                 </label>
 
             </div>
+
+                <?php if($error): ?>
+
+                    <div class="alert alert-danger">
+
+                            <?= htmlspecialchars($error) ?>
+
+                    </div>
+
+                    <?php endif; ?>
 
             <button class="btn btn-primary w-100">
 
